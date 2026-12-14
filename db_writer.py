@@ -1,16 +1,17 @@
 import logging
+from collections.abc import Sequence
+
 from config import DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASS
 from sqlalchemy import create_engine, func
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from modele_table import BaseModel, MoexTradingResult
+from models import TradingResult
 
 logger = logging.getLogger(__name__)
 
-DB_URL = (
-    f"postgresql+psycopg2://{DB_USER}:{DB_PASS}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
-)
+DB_URL = f"postgresql+psycopg2://{DB_USER}:{DB_PASS}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
 engine = create_engine(DB_URL)
 
 
@@ -18,8 +19,7 @@ def init_db() -> None:
     BaseModel.metadata.create_all(engine)
 
 
-def save_to_db(rows: list[MoexTradingResult]) -> int:
-
+def save_to_db(rows: Sequence[TradingResult]) -> int:
     if not rows:
         return 0
 
